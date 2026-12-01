@@ -175,4 +175,33 @@ function criaPaginaLogado() {
     </main>';
 }
 
+function verificaMensagem() {
+    $tipo = "";
+    $mensagem = "";
+
+    if (isset($_GET["mensagem"])) {
+        $mensagem = $_GET["mensagem"];
+    }
+
+    if (isset($_GET["tipo"])) {
+        $tipo = $_GET["tipo"];
+    }
+
+    if ($mensagem != "") {
+        echo criaMensagem($tipo, $mensagem);
+    }
+}
+
+function criaMensagem($tipo, $mensagem) {
+    $tipomsg = "";
+
+    if ($tipo == 0) {
+        $tipomsg = "mensagem-erro";
+    } else {
+        $tipomsg = "mensagem-sucesso";
+    }
+
+    return '<div class="'.$tipomsg.'">'.$mensagem.'</div>';
+}
+
 ?>

@@ -2,7 +2,7 @@
 
 function criaFormularioCadastroFilme() {
     return '<main>
-        <form class="login" action="inserir-filme.php" method="POST">
+        <form class="login" action="inserir.filme.php" method="POST">
             <h2>Cadastrar Filme</h2>
 
             <div class="campo">
@@ -94,7 +94,7 @@ function listarFilmes($conn) {
                         <td>'.$dados["genero"].'</td>
                         <td class="acoes">
                             <a href="buscar.filme.php?id='.$dados["id"].'">Editar</a>
-                            <a href="excluir-filme.php?id='.$dados["id"].'">Excluir</a>
+                            <a href="excluir.filme.php?id='.$dados["id"].'">Excluir</a>
                         </td>
                     </tr>';
         }
@@ -131,7 +131,7 @@ function buscarFilme($id, $conn) {
 
 function criaFormularioEditarFilme($id, $titulo, $ano, $genero, $sinopse) {
     return '<main>
-        <form class="login" action="editar-filme.php?id='.$id.'" method="POST">
+        <form class="login" action="editar.filme.php?id='.$id.'" method="POST">
             <h2>Editar Filme</h2>
 
             <div class="campo">
