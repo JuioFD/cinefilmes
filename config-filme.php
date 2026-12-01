@@ -2,7 +2,7 @@
 
 function criaFormularioCadastroFilme() {
     return '<main>
-        <form class="login" action="inserir.filme.php" method="POST">
+        <form class="login" action="inserir-filme.php" method="POST">
             <h2>Cadastrar Filme</h2>
 
             <div class="campo">
@@ -49,7 +49,7 @@ function criaFormularioCadastroFilme() {
             <div class="botoes">
                 <button type="submit" class="btn ativo">Cadastrar</button>
                 <button type="reset" class="btn">Limpar</button>
-                <a class="btn" href="listar.filme.php">Voltar</a>
+                <a class="btn" href="listar-filme.php">Voltar</a>
             </div>
         </form>
     </main>';
@@ -88,15 +88,15 @@ function listarFilmes($conn) {
 
         while ($dados = mysqli_fetch_assoc($resultado)) {
             $html .= '
-                    <tr>
-                        <td>'.$dados["titulo"].'</td>
-                        <td>'.$dados["ano"].'</td>
-                        <td>'.$dados["genero"].'</td>
-                        <td class="acoes">
-                            <a href="buscar.filme.php?id='.$dados["id"].'">Editar</a>
-                            <a href="excluir.filme.php?id='.$dados["id"].'">Excluir</a>
-                        </td>
-                    </tr>';
+                <tr>
+                    <td>'.$dados["titulo"].'</td>
+                    <td>'.$dados["ano"].'</td>
+                    <td>'.$dados["genero"].'</td>
+                    <td class="acoes">
+                        <a href="buscar-filme.php?id='.$dados["id"].'">Editar</a>
+                        <a href="excluir-filme.php?id='.$dados["id"].'">Excluir</a>
+                    </td>
+                </tr>';
         }
 
         $html .= '
@@ -131,7 +131,7 @@ function buscarFilme($id, $conn) {
 
 function criaFormularioEditarFilme($id, $titulo, $ano, $genero, $sinopse) {
     return '<main>
-        <form class="login" action="editar.filme.php?id='.$id.'" method="POST">
+        <form class="login" action="editar-filme.php?id='.$id.'" method="POST">
             <h2>Editar Filme</h2>
 
             <div class="campo">
@@ -180,7 +180,7 @@ function criaFormularioEditarFilme($id, $titulo, $ano, $genero, $sinopse) {
 
             <div class="botoes">
                 <button type="submit" class="btn ativo">Salvar</button>
-                <a class="btn" href="listar.filme.php">Cancelar</a>
+                <a class="btn" href="listar-filme.php">Cancelar</a>
             </div>
         </form>
     </main>';
@@ -201,4 +201,3 @@ function deletarFilme($id, $conn) {
 }
 
 ?>
-

@@ -2,7 +2,7 @@
 
 require("config.php");
 require("conexao.php");
-require("config.filme.php");
+require("config-filme.php");
 
 $id = $_GET["id"];
 
@@ -21,9 +21,10 @@ if ($filme != "") {
 
     echo criarRodape();
 } else {
-    header("Location: listar.filme.php?tipo=0&mensagem=Filme nao encontrado");
+    header("Location: listar-filme.php?tipo=0&mensagem=Filme nao encontrado");
 }
 
 mysqli_close($conn);
 
 ?>
+

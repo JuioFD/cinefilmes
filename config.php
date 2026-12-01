@@ -23,7 +23,7 @@ function criaMenu($logado = 0) {
     if ($logado == 1) {
         $html = '<nav>
             '.criarLinkMenu("logado.php", "Início").'
-            '.criarLinkMenu("listar.filme.php", "Filmes").'
+            '.criarLinkMenu("listar-filme.php", "Filmes").'
             '.criarLinkMenu("cadastrar-filme.php", "Cadastrar Filme").'
             '.criarLinkMenu("listar-exibicao.php", "Meu Diário").'
             '.criarLinkMenu("cadastrar-exibicao.php", "Registrar Exibição").'
@@ -161,7 +161,7 @@ function criaPaginaLogado() {
             <section class="grupo-opcoes">
                 <h3>Filmes</h3>
                 <p>Consulte e cadastre filmes no catálogo.</p>
-                <a href="listar.filme.php">Ver Filmes</a>
+                <a href="listar-filme.php">Ver Filmes</a>
                 <a href="cadastrar-filme.php">Cadastrar Filme</a>
             </section>
 
