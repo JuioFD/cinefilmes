@@ -1,0 +1,178 @@
+<?php
+
+function criarTopo($logado = 0, $titulo = "CineDiário") {
+    return '<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>'.$titulo.'</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>CineDiário</h1>
+        '.criaMenu($logado).'
+    </header>';
+}
+
+function criaMenu($logado = 0) {
+    $html = "";
+
+    if ($logado == 1) {
+        $html = '<nav>
+            '.criarLinkMenu("logado.php", "Início").'
+            '.criarLinkMenu("listar.filme.php", "Filmes").'
+            '.criarLinkMenu("cadastrar-filme.php", "Cadastrar Filme").'
+            '.criarLinkMenu("listar-exibicao.php", "Meu Diário").'
+            '.criarLinkMenu("cadastrar-exibicao.php", "Registrar Exibição").'
+            '.criarLinkMenu("index.php", "Sair").'
+        </nav>';
+    } else {
+        $html = '<nav>
+            '.criarLinkMenu("index.php", "Início").'
+            <a class="btn" href="index.php#filmes">Filmes</a>
+            '.criarLinkMenu("login.php", "Entrar").'
+        </nav>';
+    }
+
+    return $html;
+}
+
+function linkAtivo($link) {
+    $paginaAtual = basename($_SERVER["PHP_SELF"]);
+
+    if ($link == $paginaAtual) {
+        return "ativo";
+    } else {
+        return "";
+    }
+}
+
+function criarLinkMenu($pagina, $nome) {
+    return '<a class="btn '.linkAtivo($pagina).'" href="'.$pagina.'">'.$nome.'</a>';
+}
+
+function criarRodape() {
+    return '<footer>
+        <p>CineDiário - Trabalho de Back-End I</p>
+    </footer>
+
+</body>
+</html>';
+}
+
+function criaPaginaInicial() {
+    return '<main>
+        <section class="apresentacao">
+            <h2>Seus filmes em um só lugar.</h2>
+            <p>Organize os filmes que assistiu, dê notas e registre suas avaliações.</p>
+            <a class="btn ativo" href="login.php">Entrar</a>
+        </section>
+
+        <section id="filmes">
+            <h2>Filmes em Destaque</h2>
+
+            <div class="lista-filmes">
+                <article class="filme">
+                    <img src="img/interestelar.png" alt="Interestelar">
+                    <h3>Interestelar</h3>
+                    <p>2014</p>
+                </article>
+
+                <article class="filme">
+                    <img src="img/truman.png" alt="O Show de Truman">
+                    <h3>O Show de Truman</h3>
+                    <p>1998</p>
+                </article>
+
+                <article class="filme">
+                    <img src="img/clube-da-luta.png" alt="Clube da Luta">
+                    <h3>Clube da Luta</h3>
+                    <p>1999</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="ultimas-avaliacoes">
+            <h2>Avaliações Recentes</h2>
+
+            <article class="resumo-review">
+                <h3>Interestelar <span>2014</span></h3>
+                <span class="estrelas">★★★★★</span>
+                <p>Um daqueles filmes que dá vontade de rever só pela trilha sonora.</p>
+            </article>
+
+            <article class="resumo-review">
+                <h3>O Show de Truman <span>1998</span></h3>
+                <span class="estrelas">★★★★☆</span>
+                <p>Uma história muito boa, principalmente pela ideia do filme.</p>
+            </article>
+
+            <article class="resumo-review">
+                <h3>Clube da Luta <span>1999</span></h3>
+                <span class="estrelas">★★★★★</span>
+                <p>Um filme que fica ainda melhor depois de assistir pela segunda vez.</p>
+            </article>
+        </section>
+    </main>';
+}
+
+function criaLogin() {
+    return '<main>
+        <form class="login" action="logado.php" method="POST">
+            <h2>Login</h2>
+
+            <div class="campo">
+                <label for="usuario">Usuário ou E-mail</label>
+                <input
+                    class="input-login"
+                    type="text"
+                    name="usuario"
+                    id="usuario"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input
+                    class="input-login"
+                    type="password"
+                    name="senha"
+                    id="senha"
+                    required>
+            </div>
+
+            <div class="botoes">
+                <button type="submit" class="btn ativo">Entrar</button>
+                <button type="reset" class="btn">Limpar</button>
+            </div>
+        </form>
+    </main>';
+}
+
+function criaPaginaLogado() {
+    return '<main>
+        <h2>Meu Diário</h2>
+        <p>Gerencie seus filmes e registros de exibição.</p>
+
+        <div class="painel-opcoes">
+            <section class="grupo-opcoes">
+                <h3>Filmes</h3>
+                <p>Consulte e cadastre filmes no catálogo.</p>
+                <a href="listar.filme.php">Ver Filmes</a>
+                <a href="cadastrar-filme.php">Cadastrar Filme</a>
+            </section>
+
+            <section class="grupo-opcoes">
+                <h3>Registros de Exibição</h3>
+                <p>Veja suas avaliações e filmes assistidos.</p>
+                <a href="listar-exibicao.php">Ver Diário</a>
+                <a href="cadastrar-exibicao.php">Registrar Exibição</a>
+            </section>
+        </div>
+    </main>';
+}
+
+?>
