@@ -15,8 +15,8 @@ if ($logado == 1) {
     $data = $_POST["data"];
     $nota = $_POST["nota"];
     $comentario = $_POST["comentario"];
-
-    $resultado = inserirExibicao($idFilme, $data, $nota, $comentario, $conn);
+    $idUsuario = $_SESSION["id"];
+    $resultado = inserirExibicao($idFilme, $data, $nota, $comentario, $idUsuario, $conn);
 
     if ($resultado) {
         header("Location: listar-exibicao.php?tipo=1&mensagem=Exibicao cadastrada com sucesso");
@@ -28,3 +28,4 @@ if ($logado == 1) {
 mysqli_close($conn);
 
 ?>
+

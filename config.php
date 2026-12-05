@@ -1,46 +1,51 @@
+
 <?php
 
-function criarTopo($logado = 0, $titulo = "CineDiário") {
+function criarTopo($logado = 0, $titulo = "CineDiário")
+{
     return '<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>'.$titulo.'</title>
+    <title>' . $titulo . '</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <header>
         <h1>CineDiário</h1>
-        '.criaMenu($logado).'
+        ' . criaMenu($logado) . '
     </header>';
 }
 
-function criaMenu($logado = 0) {
+function criaMenu($logado = 0)
+{
     $html = "";
 
     if ($logado == 1) {
         $html = '<nav>
-            '.criarLinkMenu("logado.php", "Início").'
-            '.criarLinkMenu("listar-filme.php", "Filmes").'
-            '.criarLinkMenu("cadastrar-filme.php", "Cadastrar Filme").'
-            '.criarLinkMenu("listar-exibicao.php", "Meu Diário").'
-            '.criarLinkMenu("cadastrar-exibicao.php", "Registrar Exibição").'
-            '.criarLinkMenu("sair.php", "Sair").'
+            ' . criarLinkMenu("logado.php", "Início") . '
+            ' . criarLinkMenu("listar-filme.php", "Filmes") . '
+            ' . criarLinkMenu("cadastrar-filme.php", "Cadastrar Filme") . '
+            ' . criarLinkMenu("listar-exibicao.php", "Meu Diário") . '
+            ' . criarLinkMenu("cadastrar-exibicao.php", "Registrar Exibição") . '
+            ' . criarLinkMenu("sair.php", "Sair") . '
         </nav>';
     } else {
         $html = '<nav>
-            '.criarLinkMenu("index.php", "Início").'
+            ' . criarLinkMenu("index.php", "Início") . '
             <a class="btn" href="index.php#filmes">Filmes</a>
-            '.criarLinkMenu("login.php", "Entrar").'
+            ' . criarLinkMenu("login.php", "Entrar") . '
+            ' . criarLinkMenu("cadastrar-usuario.php", "Criar conta") . '
         </nav>';
     }
 
     return $html;
 }
 
-function linkAtivo($link) {
+function linkAtivo($link)
+{
     $paginaAtual = basename($_SERVER["PHP_SELF"]);
 
     if ($link == $paginaAtual) {
@@ -50,11 +55,13 @@ function linkAtivo($link) {
     }
 }
 
-function criarLinkMenu($pagina, $nome) {
-    return '<a class="btn '.linkAtivo($pagina).'" href="'.$pagina.'">'.$nome.'</a>';
+function criarLinkMenu($pagina, $nome)
+{
+    return '<a class="btn ' . linkAtivo($pagina) . '" href="' . $pagina . '">' . $nome . '</a>';
 }
 
-function criarRodape() {
+function criarRodape()
+{
     return '<footer>
         <p>CineDiário - Trabalho de Back-End I</p>
     </footer>
@@ -63,7 +70,8 @@ function criarRodape() {
 </html>';
 }
 
-function criaPaginaInicial() {
+function criaPaginaInicial()
+{
     return '<main>
         <section class="apresentacao">
             <h2>Seus filmes em um só lugar.</h2>
@@ -119,7 +127,8 @@ function criaPaginaInicial() {
     </main>';
 }
 
-function criaLogin() {
+function criaLogin()
+{
     return '<main>
        <form class="login" action="login-acao.php" method="POST">
             <h2>Login</h2>
@@ -147,12 +156,14 @@ function criaLogin() {
             <div class="botoes">
                 <button type="submit" class="btn ativo">Entrar</button>
                 <button type="reset" class="btn">Limpar</button>
+                <a class="btn" href="cadastrar-usuario.php">Criar conta</a>
             </div>
-        </form>
+       </form>
     </main>';
 }
 
-function criaPaginaLogado() {
+function criaPaginaLogado()
+{
     return '<main>
         <h2>Meu Diário</h2>
         <p>Gerencie seus filmes e registros de exibição.</p>
@@ -175,24 +186,24 @@ function criaPaginaLogado() {
     </main>';
 }
 
-function verificaMensagem() {
+function verificaMensagem()
+{
     $tipo = "";
     $mensagem = "";
 
     if (isset($_GET["mensagem"])) {
         $mensagem = $_GET["mensagem"];
     }
-
     if (isset($_GET["tipo"])) {
         $tipo = $_GET["tipo"];
     }
-
     if ($mensagem != "") {
         echo criaMensagem($tipo, $mensagem);
     }
 }
 
-function criaMensagem($tipo, $mensagem) {
+function criaMensagem($tipo, $mensagem)
+{
     $tipomsg = "";
 
     if ($tipo == 0) {
@@ -200,17 +211,18 @@ function criaMensagem($tipo, $mensagem) {
     } else {
         $tipomsg = "mensagem-sucesso";
     }
-
-    return '<div class="'.$tipomsg.'">'.$mensagem.'</div>';
+    return '<div class="' . $tipomsg . '">' . $mensagem . '</div>';
 }
 
-function paginaRestrita($logado, $pagina = "index.php", $mensagem = "Necessario fazer login para acessar esta pagina") {
+function paginaRestrita($logado, $pagina = "index.php", $mensagem = "Necessario fazer login para acessar esta pagina")
+{
     if ($logado != 1) {
         header("Location: $pagina?tipo=0&mensagem=$mensagem");
     }
 }
 
-function criaFormularioCadastroUsuario() {
+function criaFormularioCadastroUsuario()
+{
     return '<main>
         <form class="login" action="inserir-usuario.php" method="POST">
             <h2>Cadastrar Usuário</h2>
