@@ -1,27 +1,35 @@
 <?php
 
+session_start();
+
 require("config.php");
 require("conexao.php");
 require("config-filme.php");
 
-$id = $_GET["id"];
+$logado = @$_SESSION["logado"];
 
-$filme = buscarFilme($id, $conn);
+paginaRestrita($logado, "index.php", "Necessario fazer login para editar filmes");
 
-if ($filme != "") {
-    echo criarTopo();
+if ($logado == 1) {
+    $id = $_GET["id"];
 
-    echo criaFormularioEditarFilme(
-        $filme["id"],
-        $filme["titulo"],
-        $filme["ano"],
-        $filme["genero"],
-        $filme["sinopse"]
-    );
+    $filme = buscarFilme($id, $conn);
 
-    echo criarRodape();
-} else {
-    header("Location: listar-filme.php?tipo=0&mensagem=Filme nao encontrado");
+    if ($filme != "") {
+        echo criarTopo($logado);
+
+        echo criaFormularioEditarFilme(
+            $filme["id"],
+            $filme["titulo"],
+            $filme["ano"],
+            $filme["genero"],
+            $filme["sinopse"]
+        );
+
+        echo criarRodape();
+    } else {
+        header("Location: listar-filme.php?tipo=0&mensagem=Filme nao encontrado");
+    }
 }
 
 mysqli_close($conn);

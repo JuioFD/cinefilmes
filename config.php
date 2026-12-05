@@ -27,7 +27,7 @@ function criaMenu($logado = 0) {
             '.criarLinkMenu("cadastrar-filme.php", "Cadastrar Filme").'
             '.criarLinkMenu("listar-exibicao.php", "Meu Diário").'
             '.criarLinkMenu("cadastrar-exibicao.php", "Registrar Exibição").'
-            '.criarLinkMenu("index.php", "Sair").'
+            '.criarLinkMenu("sair.php", "Sair").'
         </nav>';
     } else {
         $html = '<nav>
@@ -208,6 +208,50 @@ function paginaRestrita($logado, $pagina = "index.php", $mensagem = "Necessario 
     if ($logado != 1) {
         header("Location: $pagina?tipo=0&mensagem=$mensagem");
     }
+}
+
+function criaFormularioCadastroUsuario() {
+    return '<main>
+        <form class="login" action="inserir-usuario.php" method="POST">
+            <h2>Cadastrar Usuário</h2>
+
+            <div class="campo">
+                <label for="nome_usuario">Nome de Usuário</label>
+                <input
+                    class="input-login"
+                    type="text"
+                    name="nome_usuario"
+                    id="nome_usuario"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input
+                    class="input-login"
+                    type="email"
+                    name="email"
+                    id="email"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input
+                    class="input-login"
+                    type="password"
+                    name="senha"
+                    id="senha"
+                    required>
+            </div>
+
+            <div class="botoes">
+                <button type="submit" class="btn ativo">Cadastrar</button>
+                <button type="reset" class="btn">Limpar</button>
+                <a class="btn" href="login.php">Voltar</a>
+            </div>
+        </form>
+    </main>';
 }
 
 ?>

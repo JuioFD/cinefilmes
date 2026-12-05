@@ -13,4 +13,13 @@ function buscarLogin($email, $senha, $conn) {
     return $dados;
 }
 
+function cadastrarUsuario($nomeUsuario, $email, $senha, $conn) {
+    $sql = "INSERT INTO usuarios (nome_usuario, email, senha) VALUES ('$nomeUsuario', '$email', '$senha')";
+
+    $resultado = mysqli_query($conn, $sql);
+
+    return $resultado;
+}
+
+
 ?>

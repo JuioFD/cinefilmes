@@ -1,19 +1,28 @@
 <?php
 
+session_start();
+
 require("config.php");
 require("conexao.php");
 require("config-exibicao.php");
 
-$id = $_GET["id"];
+$logado = @$_SESSION["logado"];
 
-$resultado = deletarExibicao($id, $conn);
+paginaRestrita($logado, "index.php", "Necessario fazer login para excluir exibicoes");
 
-if ($resultado) {
-    header("Location: listar-exibicao.php?tipo=1&mensagem=Exibicao excluida com sucesso");
-} else {
-    echo "Erro durante a exclusao: " . mysqli_error($conn);
+if ($logado == 1) {
+    $id = $_GET["id"];
+
+    $resultado = deletarExibicao($id, $conn);
+
+    if ($resultado) {
+        header("Location: listar-exibicao.php?tipo=1&mensagem=Exibicao excluida com sucesso");
+    } else {
+        echo "Erro durante a exclusao: " . mysqli_error($conn);
+    }
 }
 
 mysqli_close($conn);
 
 ?>
+
