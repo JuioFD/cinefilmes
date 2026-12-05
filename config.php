@@ -121,7 +121,7 @@ function criaPaginaInicial() {
 
 function criaLogin() {
     return '<main>
-        <form class="login" action="logado.php" method="POST">
+       <form class="login" action="login-acao.php" method="POST">
             <h2>Login</h2>
 
             <div class="campo">
@@ -202,6 +202,12 @@ function criaMensagem($tipo, $mensagem) {
     }
 
     return '<div class="'.$tipomsg.'">'.$mensagem.'</div>';
+}
+
+function paginaRestrita($logado, $pagina = "index.php", $mensagem = "Necessario fazer login para acessar esta pagina") {
+    if ($logado != 1) {
+        header("Location: $pagina?tipo=0&mensagem=$mensagem");
+    }
 }
 
 ?>

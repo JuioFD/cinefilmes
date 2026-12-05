@@ -1,9 +1,20 @@
 <?php
 
+session_start();
+
 require("config.php");
 
-echo criarTopo(1, "Área do Usuário - CineDiário");
-echo criaPaginaLogado();
-echo criarRodape();
+$logado = @$_SESSION["logado"];
+
+paginaRestrita(
+    $logado, "index.php", "Necessario fazer login para acessar esta pagina");
+
+if ($logado == 1) {
+    echo criarTopo($logado, "Área do Usuário - CineDiário");
+    verificaMensagem();
+    echo criaPaginaLogado();
+    echo criarRodape();
+}
 
 ?>
+

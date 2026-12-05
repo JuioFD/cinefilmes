@@ -1,12 +1,20 @@
 <?php
 
+session_start();
+
 require("config.php");
 require("config-filme.php");
 
-echo criarTopo();
-verificaMensagem();
-echo criaFormularioCadastroFilme();
-echo criarRodape();
+$logado = @$_SESSION["logado"];
+
+paginaRestrita($logado, "index.php", "Necessario fazer login para cadastrar filmes");
+
+if ($logado == 1) {
+    echo criarTopo($logado);
+    verificaMensagem();
+    echo criaFormularioCadastroFilme();
+    echo criarRodape();
+}
 
 ?>
 
