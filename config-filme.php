@@ -1,6 +1,36 @@
 <?php
 
+function criarOpcaoGenero($valor, $nome, $genero) {
+    $selecionado = "";
+
+    if ($valor == $genero) {
+        $selecionado = "selected";
+    }
+
+    return '<option value="'.$valor.'" '.$selecionado.'>'.$nome.'</option>';
+}
+
+function criaOpcoesGeneros($genero) {
+    $opcoes = '<option value="">Selecione um gênero</option>';
+
+    $opcoes .= criarOpcaoGenero("ação", "Ação", $genero);
+    $opcoes .= criarOpcaoGenero("aventura", "Aventura", $genero);
+    $opcoes .= criarOpcaoGenero("animação", "Animação", $genero);
+    $opcoes .= criarOpcaoGenero("comédia", "Comédia", $genero);
+    $opcoes .= criarOpcaoGenero("documentário", "Documentário", $genero);
+    $opcoes .= criarOpcaoGenero("drama", "Drama", $genero);
+    $opcoes .= criarOpcaoGenero("fantasia", "Fantasia", $genero);
+    $opcoes .= criarOpcaoGenero("ficção científica", "Ficção científica", $genero);
+    $opcoes .= criarOpcaoGenero("romance", "Romance", $genero);
+    $opcoes .= criarOpcaoGenero("suspense", "Suspense", $genero);
+    $opcoes .= criarOpcaoGenero("terror", "Terror", $genero);
+
+    return $opcoes;
+}
+
 function criaFormularioCadastroFilme() {
+    $opcoes = criaOpcoesGeneros("");
+
     return '<main>
         <form class="login" action="inserir-filme.php" method="POST">
             <h2>Cadastrar Filme</h2>
@@ -28,12 +58,13 @@ function criaFormularioCadastroFilme() {
 
             <div class="campo">
                 <label for="genero">Gênero</label>
-                <input
+                <select
                     class="input-login"
-                    type="text"
                     name="genero"
                     id="genero"
                     required>
+                    '.$opcoes.'
+                </select>
             </div>
 
             <div class="campo">
@@ -59,7 +90,6 @@ function inserirFilme($titulo, $ano, $genero, $sinopse, $conn) {
     $sql = "INSERT INTO filmes (titulo, ano, genero, sinopse) VALUES ('$titulo', '$ano', '$genero', '$sinopse')";
 
     $resultado = mysqli_query($conn, $sql);
-
     return $resultado;
 }
 
@@ -112,7 +142,6 @@ function listarFilmes($conn) {
             <p>Nenhum filme cadastrado!</p>
         </main>';
     }
-
     return $html;
 }
 
@@ -125,11 +154,12 @@ function buscarFilme($id, $conn) {
     if (mysqli_num_rows($resultado) > 0) {
         $dados = mysqli_fetch_assoc($resultado);
     }
-
     return $dados;
 }
 
 function criaFormularioEditarFilme($id, $titulo, $ano, $genero, $sinopse) {
+    $opcoes = criaOpcoesGeneros($genero);
+
     return '<main>
         <form class="login" action="editar-filme.php?id='.$id.'" method="POST">
             <h2>Editar Filme</h2>
@@ -159,13 +189,13 @@ function criaFormularioEditarFilme($id, $titulo, $ano, $genero, $sinopse) {
 
             <div class="campo">
                 <label for="genero">Gênero</label>
-                <input
+                <select
                     class="input-login"
-                    type="text"
                     name="genero"
                     id="genero"
-                    value="'.$genero.'"
                     required>
+                    '.$opcoes.'
+                </select>
             </div>
 
             <div class="campo">
@@ -201,3 +231,4 @@ function deletarFilme($id, $conn) {
 }
 
 ?>
+
