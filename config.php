@@ -1,4 +1,3 @@
-
 <?php
 
 function criarTopo($logado = 0, $titulo = "CineDiário")
@@ -8,14 +7,14 @@ function criarTopo($logado = 0, $titulo = "CineDiário")
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>' . $titulo . '</title>
+    <title>'.$titulo.'</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <header>
         <h1>CineDiário</h1>
-        ' . criaMenu($logado) . '
+        '.criaMenu($logado).'
     </header>';
 }
 
@@ -25,22 +24,23 @@ function criaMenu($logado = 0)
 
     if ($logado == 1) {
         $html = '<nav>
-            ' . criarLinkMenu("logado.php", "Início") . '
-            ' . criarLinkMenu("listar-filme.php", "Filmes") . '
-            ' . criarLinkMenu("cadastrar-filme.php", "Cadastrar Filme") . '
-            ' . criarLinkMenu("listar-exibicao.php", "Meu Diário") . '
-            ' . criarLinkMenu("cadastrar-exibicao.php", "Registrar Exibição") . '
-            ' . criarLinkMenu("sair.php", "Sair") . '
+            '.criarLinkMenu("logado.php", "Início").'
+            '.criarLinkMenu("listar-filme.php", "Filmes").'
+            '.criarLinkMenu("reviews.php", "Avaliações").'
+            '.criarLinkMenu("cadastrar-filme.php", "Cadastrar Filme").'
+            '.criarLinkMenu("listar-exibicao.php", "Meu Diário").'
+            '.criarLinkMenu("cadastrar-exibicao.php", "Registrar Exibição").'
+            '.criarLinkMenu("sair.php", "Sair").'
         </nav>';
     } else {
         $html = '<nav>
-            ' . criarLinkMenu("index.php", "Início") . '
+            '.criarLinkMenu("index.php", "Início").'
             <a class="btn" href="index.php#filmes">Filmes</a>
-            ' . criarLinkMenu("login.php", "Entrar") . '
-            ' . criarLinkMenu("cadastrar-usuario.php", "Criar conta") . '
+            '.criarLinkMenu("reviews.php", "Avaliações").'
+            '.criarLinkMenu("login.php", "Entrar").'
+            '.criarLinkMenu("cadastrar-usuario.php", "Criar conta").'
         </nav>';
     }
-
     return $html;
 }
 
@@ -57,7 +57,7 @@ function linkAtivo($link)
 
 function criarLinkMenu($pagina, $nome)
 {
-    return '<a class="btn ' . linkAtivo($pagina) . '" href="' . $pagina . '">' . $nome . '</a>';
+    return '<a class="btn '.linkAtivo($pagina).'" href="'.$pagina.'">'.$nome.'</a>';
 }
 
 function criarRodape()
@@ -107,20 +107,20 @@ function criaPaginaInicial()
             <h2>Avaliações Recentes</h2>
 
             <article class="resumo-review">
-                <h3>Interestelar <span>2014</span></h3>
-                <span class="estrelas">★★★★★</span>
+                <h3>Interestelar (2014)</h3>
+                <strong class="estrelas">★★★★★</strong>
                 <p>Um daqueles filmes que dá vontade de rever só pela trilha sonora.</p>
             </article>
 
             <article class="resumo-review">
-                <h3>O Show de Truman <span>1998</span></h3>
-                <span class="estrelas">★★★★☆</span>
+                <h3>O Show de Truman (1998)</h3>
+                <strong class="estrelas">★★★★☆</strong>
                 <p>Uma história muito boa, principalmente pela ideia do filme.</p>
             </article>
 
             <article class="resumo-review">
-                <h3>Clube da Luta <span>1999</span></h3>
-                <span class="estrelas">★★★★★</span>
+                <h3>Clube da Luta (1999)</h3>
+                <strong class="estrelas">★★★★★</strong>
                 <p>Um filme que fica ainda melhor depois de assistir pela segunda vez.</p>
             </article>
         </section>
@@ -194,9 +194,11 @@ function verificaMensagem()
     if (isset($_GET["mensagem"])) {
         $mensagem = $_GET["mensagem"];
     }
+
     if (isset($_GET["tipo"])) {
         $tipo = $_GET["tipo"];
     }
+
     if ($mensagem != "") {
         echo criaMensagem($tipo, $mensagem);
     }
@@ -211,7 +213,7 @@ function criaMensagem($tipo, $mensagem)
     } else {
         $tipomsg = "mensagem-sucesso";
     }
-    return '<div class="' . $tipomsg . '">' . $mensagem . '</div>';
+    return '<div class="'.$tipomsg.'">'.$mensagem.'</div>';
 }
 
 function paginaRestrita($logado, $pagina = "index.php", $mensagem = "Necessario fazer login para acessar esta pagina")

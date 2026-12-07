@@ -11,9 +11,11 @@ $logado = @$_SESSION["logado"];
 paginaRestrita($logado, "index.php", "Necessario fazer login para listar exibicoes");
 
 if ($logado == 1) {
+    $idUsuario = $_SESSION["id"];
+
     echo criarTopo($logado);
     verificaMensagem();
-    echo listarExibicoes($conn);
+    echo listarExibicoes($idUsuario, $conn);
     echo criarRodape();
 }
 
