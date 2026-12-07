@@ -11,7 +11,6 @@ function criarTopo($logado = 0, $titulo = "CineDiário")
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
     <header>
         <h1>CineDiário</h1>
         '.criaMenu($logado).'
@@ -65,47 +64,42 @@ function criarRodape()
     return '<footer>
         <p>CineDiário - Trabalho de Back-End I</p>
     </footer>
-
 </body>
 </html>';
 }
 
 function criaPaginaInicial($conn)
 {
-    $html = '<main>
-        <section class="apresentacao">
-            <h2>Seus filmes em um só lugar.</h2>
-            <p>Organize os filmes que assistiu, dê notas e registre suas avaliações.</p>
-            <a class="btn ativo" href="login.php">Entrar</a>
-        </section>
+    $logado = @$_SESSION["logado"];
+    $pagina = "cadastrar-usuario.php";
+    $botao = "Começar meu diário";
 
-        <section id="filmes">
-            <h2>Filmes em Destaque</h2>
+    if ($logado == 1) {
+        $pagina = "cadastrar-exibicao.php";
+        $botao = "Registrar uma exibição";
+    }
 
-            <div class="lista-filmes">
-                <article class="filme">
-                    <img src="img/interestelar.png" alt="Interestelar">
-                    <h3>Interestelar</h3>
-                    <p>2014</p>
-                </article>
-
-                <article class="filme">
-                    <img src="img/truman.png" alt="O Show de Truman">
-                    <h3>O Show de Truman</h3>
-                    <p>1998</p>
-                </article>
-
-                <article class="filme">
-                    <img src="img/clube-da-luta.png" alt="Clube da Luta">
-                    <h3>Clube da Luta</h3>
-                    <p>1999</p>
-                </article>
+    $html = '<main class="pagina-inicial">
+        <section class="abertura">
+            <p class="etiqueta">CINEDIÁRIO / ANOTAÇÕES DE CINEMA</p>
+            <h2>você lembra do filme.<br>mas lembra do que achou dele?</h2>
+            <p class="abertura-texto">a cena que não saiu da cabeça, o final que te irritou, a nota que você mudaria depois de rever. anota aqui, antes que vire só "aquele filme lá".</p>
+            <div class="abertura-acoes">
+                <a class="btn ativo" href="'.$pagina.'">'.$botao.'</a>
+                <a class="link-simples" href="reviews.php">Ler outras avaliações</a>
             </div>
         </section>';
 
     $html .= criarAvaliacoesRecentes($conn);
+    $html .= criarFilmesRecentes($conn);
 
-    $html .= '</main>';
+    $html .= '<section class="ultima-linha">
+        <p class="etiqueta">SUA PRÓXIMA ANOTAÇÃO</p>
+        <h2>e o último filme que você viu, merece qual nota?</h2>
+        <a href="'.$pagina.'">'.$botao.' →</a>
+    </section>
+    </main>';
+
     return $html;
 }
 
@@ -114,13 +108,17 @@ function criarAvaliacoesRecentes($conn)
     $sql = "SELECT * FROM registros_exibicao ORDER BY id DESC LIMIT 3";
     $resultado = mysqli_query($conn, $sql);
 
-    $html = '<section class="ultimas-avaliacoes">
-        <h2>Avaliações Recentes</h2>';
+    $html = '<section class="secao-home" id="avaliacoes">
+        <div class="cabecalho-secao">
+            <p class="etiqueta">01 / PÁGINAS RECENTES</p>
+            <h2>o que ficou depois dos créditos</h2>
+        </div>';
 
     if (mysqli_num_rows($resultado) > 0) {
+        $numero = 1;
+
         while ($dados = mysqli_fetch_assoc($resultado)) {
             $idFilme = $dados["id_filme"];
-
             $sqlFilme = "SELECT * FROM filmes WHERE id = $idFilme";
             $resultadoFilme = mysqli_query($conn, $sqlFilme);
             $filme = mysqli_fetch_assoc($resultadoFilme);
@@ -135,23 +133,57 @@ function criarAvaliacoesRecentes($conn)
                 }
             }
 
-            $html .= '<article class="resumo-review">
-                <h3>'.$filme["titulo"].' ('.$filme["ano"].')</h3>
+            $data = date("d/m/Y", strtotime($dados["data"]));
 
-                <strong class="estrelas">'.$dados["nota"].'/5</strong>
-
-                <p>Por: '.$autor.'</p>
-                <p>'.$dados["comentario"].'</p>
+            $html .= '<article class="linha-review">
+                <p class="numero-review">0'.$numero.'</p>
+                <div class="conteudo-review">
+                    <div class="titulo-review">
+                        <h3>'.$filme["titulo"].' ('.$filme["ano"].')</h3>
+                        <strong class="estrelas">'.$dados["nota"].'/5</strong>
+                    </div>
+                    <p class="comentario-review">'.$dados["comentario"].'</p>
+                    <p class="autor-review">por '.$autor.' / assistido em '.$data.'</p>
+                </div>
             </article>';
+
+            $numero++;
         }
     } else {
-        $html .= '<p>Nenhuma avaliação cadastrada!</p>';
+        $html .= '<p>Ainda não tem nenhuma avaliação por aqui.</p>';
     }
 
-    $html .= '<p>
-        <a class="btn" href="reviews.php">Ver todas as avaliações</a>
-    </p>
+    $html .= '<a class="link-final" href="reviews.php">Todas as avaliações →</a>
     </section>';
+
+    return $html;
+}
+
+function criarFilmesRecentes($conn)
+{
+    $sql = "SELECT * FROM filmes ORDER BY id DESC LIMIT 3";
+    $resultado = mysqli_query($conn, $sql);
+
+    $html = '<section class="secao-home" id="filmes">
+        <div class="cabecalho-secao">
+            <p class="etiqueta">02 / CATÁLOGO</p>
+            <h2>os últimos que entraram na lista</h2>
+            <p>sem pôster ou propaganda. só os filmes que foram realmente cadastrados.</p>
+        </div>';
+
+    if (mysqli_num_rows($resultado) > 0) {
+        while ($dados = mysqli_fetch_assoc($resultado)) {
+            $html .= '<div class="linha-filme">
+                <h3>'.$dados["titulo"].'</h3>
+                <p>'.$dados["ano"].' / '.$dados["genero"].'</p>
+            </div>';
+        }
+    } else {
+        $html .= '<p>Ainda não há filmes cadastrados.</p>';
+    }
+
+    $html .= '</section>';
+
     return $html;
 }
 
@@ -163,22 +195,12 @@ function criaLogin()
 
             <div class="campo">
                 <label for="usuario">Usuário ou E-mail</label>
-                <input
-                    class="input-login"
-                    type="text"
-                    name="usuario"
-                    id="usuario"
-                    required>
+                <input class="input-login" type="text" name="usuario" id="usuario" required>
             </div>
 
             <div class="campo">
                 <label for="senha">Senha</label>
-                <input
-                    class="input-login"
-                    type="password"
-                    name="senha"
-                    id="senha"
-                    required>
+                <input class="input-login" type="password" name="senha" id="senha" required>
             </div>
 
             <div class="botoes">
@@ -241,6 +263,7 @@ function criaMensagem($tipo, $mensagem)
     } else {
         $tipomsg = "mensagem-sucesso";
     }
+
     return '<div class="'.$tipomsg.'">'.$mensagem.'</div>';
 }
 
@@ -259,32 +282,17 @@ function criaFormularioCadastroUsuario()
 
             <div class="campo">
                 <label for="nome_usuario">Nome de Usuário</label>
-                <input
-                    class="input-login"
-                    type="text"
-                    name="nome_usuario"
-                    id="nome_usuario"
-                    required>
+                <input class="input-login" type="text" name="nome_usuario" id="nome_usuario" required>
             </div>
 
             <div class="campo">
                 <label for="email">E-mail</label>
-                <input
-                    class="input-login"
-                    type="email"
-                    name="email"
-                    id="email"
-                    required>
+                <input class="input-login" type="email" name="email" id="email" required>
             </div>
 
             <div class="campo">
                 <label for="senha">Senha</label>
-                <input
-                    class="input-login"
-                    type="password"
-                    name="senha"
-                    id="senha"
-                    required>
+                <input class="input-login" type="password" name="senha" id="senha" required>
             </div>
 
             <div class="botoes">

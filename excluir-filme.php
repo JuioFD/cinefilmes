@@ -13,12 +13,25 @@ paginaRestrita($logado, "index.php", "Necessario fazer login para excluir filmes
 if ($logado == 1) {
     $id = $_GET["id"];
 
-    $resultado = deletarFilme($id, $conn);
+    $filme = buscarFilme($id, $conn);
 
-    if ($resultado) {
-        header("Location: listar-filme.php?tipo=1&mensagem=Filme excluido com sucesso!");
+    if ($filme != "") {
+        $sql = "SELECT * FROM registros_exibicao WHERE id_filme = $id";
+        $resultado = mysqli_query($conn, $sql);
+
+        if (mysqli_num_rows($resultado) > 0) {
+            header("Location: listar-filme.php?tipo=0&mensagem=Nao e possivel excluir um filme que possui avaliacoes");
+        } else {
+            $resultado = deletarFilme($id, $conn);
+
+            if ($resultado) {
+                header("Location: listar-filme.php?tipo=1&mensagem=Filme excluido com sucesso");
+            } else {
+                header("Location: listar-filme.php?tipo=0&mensagem=Erro durante a exclusao do filme");
+            }
+        }
     } else {
-        echo "Erro durante a exclusao: " . mysqli_error($conn);
+        header("Location: listar-filme.php?tipo=0&mensagem=Filme nao encontrado");
     }
 }
 
