@@ -70,9 +70,9 @@ function criarRodape()
 </html>';
 }
 
-function criaPaginaInicial()
+function criaPaginaInicial($conn)
 {
-    return '<main>
+    $html = '<main>
         <section class="apresentacao">
             <h2>Seus filmes em um só lugar.</h2>
             <p>Organize os filmes que assistiu, dê notas e registre suas avaliações.</p>
@@ -101,30 +101,58 @@ function criaPaginaInicial()
                     <p>1999</p>
                 </article>
             </div>
-        </section>
+        </section>';
 
-        <section class="ultimas-avaliacoes">
-            <h2>Avaliações Recentes</h2>
+    $html .= criarAvaliacoesRecentes($conn);
 
-            <article class="resumo-review">
-                <h3>Interestelar (2014)</h3>
-                <strong class="estrelas">★★★★★</strong>
-                <p>Um daqueles filmes que dá vontade de rever só pela trilha sonora.</p>
-            </article>
+    $html .= '</main>';
+    return $html;
+}
 
-            <article class="resumo-review">
-                <h3>O Show de Truman (1998)</h3>
-                <strong class="estrelas">★★★★☆</strong>
-                <p>Uma história muito boa, principalmente pela ideia do filme.</p>
-            </article>
+function criarAvaliacoesRecentes($conn)
+{
+    $sql = "SELECT * FROM registros_exibicao ORDER BY id DESC LIMIT 3";
+    $resultado = mysqli_query($conn, $sql);
 
-            <article class="resumo-review">
-                <h3>Clube da Luta (1999)</h3>
-                <strong class="estrelas">★★★★★</strong>
-                <p>Um filme que fica ainda melhor depois de assistir pela segunda vez.</p>
-            </article>
-        </section>
-    </main>';
+    $html = '<section class="ultimas-avaliacoes">
+        <h2>Avaliações Recentes</h2>';
+
+    if (mysqli_num_rows($resultado) > 0) {
+        while ($dados = mysqli_fetch_assoc($resultado)) {
+            $idFilme = $dados["id_filme"];
+
+            $sqlFilme = "SELECT * FROM filmes WHERE id = $idFilme";
+            $resultadoFilme = mysqli_query($conn, $sqlFilme);
+            $filme = mysqli_fetch_assoc($resultadoFilme);
+
+            $autor = "Usuário não identificado";
+
+            if ($dados["id_usuario"] != "") {
+                $usuario = buscarUsuario($dados["id_usuario"], $conn);
+
+                if ($usuario != "") {
+                    $autor = $usuario["nome_usuario"];
+                }
+            }
+
+            $html .= '<article class="resumo-review">
+                <h3>'.$filme["titulo"].' ('.$filme["ano"].')</h3>
+
+                <strong class="estrelas">'.$dados["nota"].'/5</strong>
+
+                <p>Por: '.$autor.'</p>
+                <p>'.$dados["comentario"].'</p>
+            </article>';
+        }
+    } else {
+        $html .= '<p>Nenhuma avaliação cadastrada!</p>';
+    }
+
+    $html .= '<p>
+        <a class="btn" href="reviews.php">Ver todas as avaliações</a>
+    </p>
+    </section>';
+    return $html;
 }
 
 function criaLogin()
@@ -269,3 +297,4 @@ function criaFormularioCadastroUsuario()
 }
 
 ?>
+

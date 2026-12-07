@@ -16,10 +16,11 @@ if ($logado == 1) {
     $data = $_POST["data"];
     $nota = $_POST["nota"];
     $comentario = $_POST["comentario"];
+    $idUsuario = $_SESSION["id"];
 
     $exibicao = buscarExibicao($id, $conn);
 
-    if ($exibicao != "") {
+    if ($exibicao != "" && $exibicao["id_usuario"] == $idUsuario) {
         $resultado = atualizarExibicao($id, $idFilme, $data, $nota, $comentario, $conn);
 
         if ($resultado) {
@@ -28,7 +29,7 @@ if ($logado == 1) {
             header("Location: listar-exibicao.php?tipo=0&mensagem=Erro durante a edicao da exibicao");
         }
     } else {
-        header("Location: listar-exibicao.php?tipo=0&mensagem=Exibicao nao encontrada");
+        header("Location: listar-exibicao.php?tipo=0&mensagem=Exibicao nao encontrada ou acesso negado");
     }
 }
 

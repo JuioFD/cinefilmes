@@ -12,10 +12,11 @@ paginaRestrita($logado, "index.php", "Necessario fazer login para editar exibico
 
 if ($logado == 1) {
     $id = $_GET["id"];
+    $idUsuario = $_SESSION["id"];
 
     $exibicao = buscarExibicao($id, $conn);
 
-    if ($exibicao != "") {
+    if ($exibicao != "" && $exibicao["id_usuario"] == $idUsuario) {
         echo criarTopo($logado);
 
         echo criaFormularioEditarExibicao(
@@ -29,7 +30,7 @@ if ($logado == 1) {
 
         echo criarRodape();
     } else {
-        header("Location: listar-exibicao.php?tipo=0&mensagem=Exibicao nao encontrada");
+        header("Location: listar-exibicao.php?tipo=0&mensagem=Exibicao nao encontrada ou acesso negado");
     }
 }
 
