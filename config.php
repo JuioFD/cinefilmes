@@ -194,7 +194,7 @@ function criaLogin()
             <h2>Login</h2>
 
             <div class="campo">
-                <label for="usuario">Usuário ou E-mail</label>
+                <label for="usuario">E-mail</label>
                 <input class="input-login" type="text" name="usuario" id="usuario" required>
             </div>
 
